@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LANTERN // Dead Relay Index</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="shell">
+  <div class="topbar"><span>CONFEDERAL CONTINUITY NETWORK / UNLISTED RELAY</span><span id="clock"></span></div>
+  <header class="brand">
+    <img src="assets/cis-flag.png" alt="Recovered CIS standard">
+    <div><h1>LANTERN</h1><p>RELAY FIVE // CONTINUITY AND SIGNAL RECOVERY INDEX</p></div>
+  </header>
+  <nav><a class="active" href="index.html">ACCESS GATE</a><a href="#" onclick="return false">DIRECTORY [LOCKED]</a><a href="#" onclick="return false">FIELD MAP [LOCKED]</a></nav>
+  <main>
+    <div class="grid">
+      <section>
+        <div class="panel warning">
+          <h2>ORPHANED GOVERNMENT RELAY</h2>
+          <div class="body">
+            <p>This node is not listed in the surviving C.I.S., N.C.N., or U.U.R. public registries.</p>
+            <p>The last recognized operator identification was issued to <b>LANTERN FIVE</b>. All subsequent traffic is classified as post-collapse continuity material.</p>
+            <div class="notice">The council was interrupted. The relay was not.</div>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>RECOVERED ACCESS CHANNEL</h2>
+          <div class="body">
+            <label class="mono-label" for="accessPhrase">ENTER AUTHORIZATION TOKEN</label>
+            <input id="accessPhrase" autocomplete="off" placeholder="TOKEN FORMAT: WORD-WORD" onkeydown="if(event.key==='Enter')unlockLantern()">
+            <button onclick="unlockLantern()">TRANSMIT TOKEN</button>
+            <p id="accessMsg" class="error"></p>
+            <p class="small">Hint retained from the North-Vault server: a compass does not choose the road; it only proves that north still exists.</p>
+          </div>
+        </div>
+      </section>
+      <aside>
+        <div class="panel">
+          <h2>RELAY CONDITION</h2>
+          <div class="body">
+            <table>
+              <tr><th>NODE</th><td>L-05 / LANTERN</td></tr>
+              <tr><th>STATE</th><td class="success">LISTENING</td></tr>
+              <tr><th>ORIGIN</th><td>Noblecrest district</td></tr>
+              <tr><th>AUTHORITY</th><td>Continuity order disputed</td></tr>
+              <tr><th>LAST HANDSHAKE</th><td>03:17 CST</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>ARCHIVAL WARNING</h2>
+          <div class="body">
+            <p>The files beyond this gate combine late C.I.S. military records, N.C.N. command material, and documents generated immediately before the fall of Noblecrest.</p>
+            <p class="small">Unauthorized reconstruction of succession seals was once punishable under Confederal military law.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer><span>LANTERN FIVE CONTINUITY RELAY</span><span>NO PUBLIC ROUTE // NO ACTIVE GOVERNMENT WARRANTY</span></footer>
+</div>
+<script src="assets/site.js"></script><script src="assets/access.js"></script>
+</body></html>

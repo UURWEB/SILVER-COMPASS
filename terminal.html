@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LANTERN // Signal Terminal</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body onload="requireAccess();bootTerminal()">
+<div class="shell">
+  <div class="topbar"><span>L-05 SIGNAL TERMINAL / LIVE ECHO MODE</span><span id="clock"></span></div>
+  <header class="brand">
+    <img src="assets/cis-flag.png" alt="Recovered CIS standard">
+    <div><h1>LANTERN</h1><p>CONTINUITY COMMAND INTERFACE</p></div>
+  </header>
+  <nav><a href="index.html">ACCESS GATE</a><a href="files.html">RECOVERED FILES</a><a href="bunker.html">BUNKER L-04</a><a class="active" href="terminal.html">SIGNAL TERMINAL</a></nav>
+  <main>
+    <div class="terminal">
+      <div id="termOut"></div>
+      <div class="termrow"><span>L5&gt;</span><input id="termInput" autocomplete="off" autofocus onkeydown="if(event.key==='Enter')runCommand()"></div>
+    </div>
+    <p class="small">Known directory terms: HELP, STATUS, FILES. One command is implied by the final movement of the N.C.N.</p>
+  </main>
+  <footer><span>TERMINAL LINK: INTERMITTENT</span><span>OPERATOR: UNRESOLVED</span></footer>
+</div>
+<script src="assets/site.js"></script><script src="assets/access.js"></script>
+<script>
+function print(t){const out=document.getElementById('termOut');out.textContent+=t+'\n';out.scrollTop=out.scrollHeight}
+function bootTerminal(){
+ print('LANTERN FIVE CONTINUITY SYSTEM');
+ print('ARCHIVE DATE OFFSET: -100 YEARS');
+ print('DEAD RELAY HANDSHAKE ACCEPTED.');
+ print('TYPE HELP FOR COMMANDS.');
+ print('');
+}
+function runCommand(){
+ const i=document.getElementById('termInput');
+ const c=i.value.trim().toUpperCase(); i.value='';
+ print('L5> '+c);
+ if(c==='HELP') print('COMMANDS: STATUS, FILES, READ CIS-MIL, READ NCN-FINAL, COORDS, EASTWARD, CLEAR');
+ else if(c==='STATUS') print('NOBLECREST NODE: LOST\\nN.C.N. TERRITORIAL AUTHORITY: DISSOLVED\\nEASTERN PERSONNEL: TRANSFERRED\\nLANTERN FIVE: ACTIVE / SOURCE UNKNOWN');
+ else if(c==='FILES') print('CIS-MIL\\nNCN-FINAL\\nBUNKER-L04\\nORDER-EAST\\nSUCCESSION-5 [SEALED]');
+ else if(c==='READ CIS-MIL') print('C.I.S. forces remained state-based under a joint General Staff. Signal, railway, and archive units later formed the backbone of northern continuity operations.');
+ else if(c==='READ NCN-FINAL') print('Noblecrest ceased to function as the N.C.N. capital after the eastern withdrawal. Noble was later annexed and reorganized as the U.U.R. State of Noble.');
+ else if(c==='COORDS') print('FIELD NODE L-04: X 202 / Y 72 / Z -836\\nCLASSIFICATION: ABANDONED C.I.S.-N.C.N. BUNKER');
+ else if(c==='EASTWARD'){
+  print('');
+  print('--- LANTERN FIVE ORDER 05-E ---');
+  print('TO ALL SURVIVING NORTHERN COMMANDS:');
+  print('NOBLECREST IS TO BE CONSIDERED LOST.');
+  print('DESTROY ACTIVE ROSTERS. PRESERVE SIGNAL BOOKS, STATE SEALS,');
+  print('ENGINEERING MAPS, AND PERSONNEL CAPABLE OF REORGANIZATION.');
+  print('');
+  print('WITHDRAW EAST IN SEPARATE COLUMNS.');
+  print('DO NOT CONTINUE UNDER THE N.C.N. NAME AFTER THE FINAL BORDER CROSSING.');
+  print('ASSEMBLE UNDER THE DESIGNATION N.R.F.');
+  print('');
+  print('THE FALL OF NOBLE IS NOT THE END OF THE NORTHERN COMMAND.');
+  print('LANTERN FIVE RETAINS SUCCESSION AUTHORITY UNTIL RECONVENED.');
+  print('');
+  print('AUTHENTICATION: FIVE LIGHTS / ONE REMAINS');
+  print('--- END ORDER ---');
+  print('');
+  print('NEW STRING DETECTED: ASH-BEACON');
+ } else if(c==='ASH-BEACON'){
+  print('UNLISTED RESPONSE RECEIVED FROM EASTERN RELAY.');
+  print('MESSAGE: WE ARRIVED BEFORE THE ORDERS DID.');
+  print('NEXT NODE: [WITHHELD]');
+ } else if(c==='CLEAR'){document.getElementById('termOut').textContent=''}
+ else if(c===''){}
+ else print('UNKNOWN COMMAND OR SEALED FILE.');
+}
+</script>
+</body></html>
